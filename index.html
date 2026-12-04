@@ -1,154 +1,1120 @@
 <!DOCTYPE html>
 <html lang="ca">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title> Comparació de la IA i Google Acadèmic</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
-  <style>
-    /* 1. Submenús en mode fosc */
-    body[data-bs-theme="dark"] .dropdown-menu {
-      background-color: #2c2c2c !important;
-      border-color: #444;
-    }
-    body[data-bs-theme="dark"] .dropdown-item {
-      color: #f8f9fa !important;
-    }
-    body[data-bs-theme="dark"] .dropdown-item:hover,
-    body[data-bs-theme="dark"] .dropdown-item:focus {
-      background-color: #3c3c3c !important;
-      color: #ffffff !important;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrangeLab | Estudi científic</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+:root {
+    --bg:#061326;
+    --panel:#0d2340;
+    --panel2:#102d4b;
+    --blue:#368bff;
+    --cyan:#54d9ff;
+    --ice:#9cecff;
+    --text:#eaf5ff;
+    --muted:#9bb6d1;
+    --border:#1e4268;
+    --orange:#ffb45c;
+    --green:#67e8c2;
+}
+
+* {
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body {
+    margin:0;
+    font-family:Manrope,sans-serif;
+    background:
+    radial-gradient(ellipse at 10% 0%,#12365d,transparent 35%),
+    radial-gradient(ellipse at 90% 15%,#092d50,transparent 35%),
+    var(--bg);
+    color:var(--text);
+    transition:.3s;
+}
+
+header {
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:#061326ed;
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid var(--border);
+}
+
+nav {
+    max-width:1200px;
+    margin:auto;
+    padding:15px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.logo {
+    font-size:22px;
+    font-weight:800;
+    letter-spacing:2px;
+    color:var(--cyan);
+    text-shadow:0 0 15px var(--cyan);
+}
+
+nav a {
+    text-decoration:none;
+    color:var(--muted);
+    margin:0 9px;
+    font-size:13px;
+}
+
+nav a:hover {
+    color:var(--cyan);
+}
+
+button,select,input {
+    font-family:inherit;
+}
+
+button {
+    background:linear-gradient(120deg,#167fc2,#2457c9);
+    color:white;
+    border:1px solid var(--cyan);
+    padding:10px 17px;
+    border-radius:9px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+button:hover {
+    box-shadow:0 0 20px #54d9ff88;
+    transform:translateY(-2px);
+}
+
+.container {
+    max-width:1200px;
+    margin:auto;
+    padding:30px 22px;
+}
+
+.hero {
+    padding:65px 0;
+    display:grid;
+    grid-template-columns:1.3fr .7fr;
+    gap:35px;
+    align-items:center;
+}
+
+.eyebrow {
+    color:var(--cyan);
+    font-family:'DM Mono',monospace;
+    font-size:12px;
+    letter-spacing:3px;
+}
+
+h1 {
+    font-size:clamp(40px,6vw,75px);
+    line-height:1.05;
+    margin:15px 0;
+}
+
+.gradient {
+    background:linear-gradient(90deg,#fff,var(--cyan),var(--blue));
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+h2 {
+    font-size:29px;
+    margin-bottom:8px;
+}
+
+h3 {
+    color:var(--ice);
+}
+
+p {
+    color:var(--muted);
+    line-height:1.8;
+}
+
+.hero-card,.card {
+    background:linear-gradient(145deg,var(--panel),#08192d);
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:23px;
+    box-shadow:0 0 25px #168bce22;
+}
+
+.hero-number {
+    font:500 42px 'DM Mono',monospace;
+    color:var(--cyan);
+    text-shadow:0 0 15px #54d9ff88;
+    margin:12px 0;
+}
+
+.section {
+    margin-top:65px;
+    scroll-margin-top:90px;
+}
+
+.section-title {
+    margin-bottom:22px;
+}
+
+.grid {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+}
+
+.two {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.metric {
+    font:500 27px 'DM Mono',monospace;
+    color:var(--cyan);
+    margin:10px 0;
+}
+
+.label {
+    font-size:13px;
+    color:var(--muted);
+}
+
+.led {
+    height:2px;
+    margin:35px 0;
+    background:linear-gradient(90deg,transparent,var(--cyan),var(--blue),transparent);
+    box-shadow:0 0 15px var(--cyan);
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    min-width:650px;
+}
+
+.table-container {
+    overflow-x:auto;
+    border:1px solid var(--border);
+    border-radius:12px;
+}
+
+th,td {
+    padding:13px;
+    text-align:left;
+    border-bottom:1px solid var(--border);
+    font-size:13px;
+}
+
+th {
+    background:#102d4b;
+    color:var(--cyan);
+    text-transform:uppercase;
+    font-size:11px;
+}
+
+tr:hover td {
+    background:#173653;
+}
+
+select,input {
+    background:#07192d;
+    color:white;
+    border:1px solid #2a5279;
+    border-radius:8px;
+    padding:10px;
+    margin:5px;
+}
+
+.chart-container {
+    height:330px;
+    position:relative;
+}
+
+.formula {
+    font:22px 'DM Mono',monospace;
+    color:var(--cyan);
+    background:#07192d;
+    border:1px solid var(--border);
+    padding:20px;
+    border-radius:12px;
+    text-align:center;
+    overflow-wrap:anywhere;
+}
+
+.formula-img {
+    width:100%;
+    max-width:420px;
+    display:block;
+    margin:15px auto;
+    background:white;
+    padding:10px;
+    border-radius:10px;
+}
+
+.note {
+    background:#102d4b;
+    border-left:3px solid var(--cyan);
+    padding:15px;
+    border-radius:5px;
+    color:var(--muted);
+    font-size:13px;
+    margin-top:15px;
+}
+
+.badge {
+    display:inline-block;
+    background:#143d5b;
+    color:var(--cyan);
+    border-radius:20px;
+    padding:5px 12px;
+    font-size:11px;
+}
+
+footer {
+    margin-top:70px;
+    padding:30px;
+    text-align:center;
+    border-top:1px solid var(--border);
+    color:var(--muted);
+    font-size:12px;
+}
+
+.light {
+    --bg:#eaf5ff;
+    --panel:#ffffff;
+    --panel2:#dceeff;
+    --text:#09213b;
+    --muted:#4b6681;
+    --border:#b8d5ee;
+}
+
+.light header {
+    background:#eaf5ffee;
+}
+
+.light .hero-card,
+.light .card {
+    background:linear-gradient(145deg,#fff,#eaf5ff);
+}
+
+.light th {
+    background:#dceeff;
+    color:#12395d;
+}
+
+.light td {
+    color:#102944;
+}
+
+.light tr:hover td {
+    background:#dceeff;
+}
+
+.light select,
+.light input {
+    background:white;
+    color:#102944;
+}
+
+@media(max-width:800px) {
+    .hero,.two {
+        grid-template-columns:1fr;
     }
 
-    /* 2. Botó mode fosc/clar només icona */
-    #themeToggle {
-      border: none;
-      background: transparent;
-      font-size: 1.3rem;
-      color: inherit;
+    .grid {
+        grid-template-columns:1fr 1fr;
     }
 
-    /* 3. Hamburguesa blanca en mode fosc */
-    .navbar-toggler {
-      border: none;
+    nav a {
+        font-size:11px;
     }
-    .navbar-toggler-icon {
-      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280,0,0,0.7%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
-    }
-    body[data-bs-theme="dark"] .navbar-toggler-icon {
-      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255,255,255,0.9%29' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+@media(max-width:500px) {
+    .grid {
+        grid-template-columns:1fr;
     }
 
-    /* 4. Logo circular i adaptatiu */
-    .logo {
-      width: 40px;
-      height: 40px;
-      object-fit: cover;
+    nav {
+        justify-content:center;
     }
-    @media (max-width: 576px) {
-      .logo {
-        width: 30px;
-        height: 30px;
-      }
+
+    h1 {
+        font-size:43px;
     }
-    @media (min-width: 992px) {
-      .logo {
-        width: 50px;
-        height: 50px;
-      }
-    }
-  </style>
+}
+</style>
 </head>
-<body data-bs-theme="light">
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-light shadow sticky-top">
-    <div class="container-fluid">
-      <!-- 5. Logo i text -->
-      <a class="navbar-brand d-flex align-items-center" href="#">
-        <img src="logo.png" alt="Logo" class="logo rounded-circle me-2">
-        <span class="fw-bold">Web de Marc</span>
-      </a>
 
-      <!-- Botó menú mòbil -->
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
+<body>
 
-      <!-- Menú -->
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-          <!-- Projecte 1 -->
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="proj1Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <i class="fa-solid fa-diagram-project me-1"></i> Primer trimestre
-            </a>
-            <ul class="dropdown-menu" aria-labelledby="proj1Dropdown">
-              <li><a class="dropdown-item" href="https://mruiz-hash.github.io/ia/"><i class="fa-solid fa-code me-1"></i> Comparem fonts d'informació</a></li>
-              <li><a class="dropdown-item" href="https://mruiz-hash.github.io/t/"><i class="fa-solid fa-database me-1"></i> Analitzem informació</a></li>
-            </ul>
-          </li>
-          <!-- Projecte 2 -->
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="proj2Dropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-              <i class="fa-solid fa-folder-open me-1"></i> Segon trimestre
-            </a>
-            <ul class="dropdown-menu" aria-labelledby="proj2Dropdown">
-              <li><a class="dropdown-item" href="#"><i class="fa-solid fa-chart-line me-1"></i> Projecte 2.1</a></li>
-              <li><a class="dropdown-item" href="#"><i class="fa-solid fa-cogs me-1"></i> Projecte 2.2</a></li>
-            </ul>
-          </li>
-        </ul>
-        <!-- Botó mode clar/fosc -->
-        <button id="themeToggle" class="ms-2"><i class="fa-solid fa-moon"></i></button>
-      </div>
-    </div>
-  </nav>
-  
-  <!-- Contingut -->
-  <main class="container py-5">
-    <h1 class="display-5 fw-bold mb-4">Comparació de IA i Google Acadèmic</h1>
-    <p class="lead"> Vull comparar diverses eines de IA amb'<a href="https://scholar.google.com/?hl=es" >Google Acadèmic</a>. En el meu cas he de comparar 
-      en aquesta pàgina trobaras informació sobre els nutrients de la taronja de cultiu ecològic o cultiu convencional</p>
-    <p class="lead"> Els temes que farem els tres trimestres són:
-      <ul>
-        <p> Els nutrients que comparem són: </p><ul><li></li></ul>ul>
-        <li><u>1r Trimestre</u> : L'objectiu és tenir un <b>espèrit crític i científic</b> en la recerca d'informació comparant l'informació 
-        de'<a href="https://scholar.google.com/?hl=ca/"> Google Academic</a> amb un model de llenguatge gegant
-       <i>LLM (Large Language Model) /<i/i> què no es IA general perquè no existeix perque és IA estreta 
-         <!--Els tres tipus de familia de lletres utilitzen de forma diferent i tenen característiques
-         diferents. La paraula Serif es tradueix a vegades com a "Serifa" però, el nom correcte és gràcia i
-         serien els adornaments que tenen les lletres-->
-         intel·ligencia artificial general perquè no existeix, perquè es intel·ligecia artificial estreta. Cada estudiant estudiarà una fruita o verdura diferent i compararem en el meu cas
-       la taronja ecologica i convencional concertament si té més nutrients beneficiosos com: vitamines, minerals polifenols, caratenoides...etc.</li>
-        
-         <li><u>2r Trimestre</u>: L'objectiu és saber analitzar dades i treure conclusions pròpies. Cada estudiant analitzarà la contaminació de una ciutat propia
-         des de l'1 de gener fins al 31 de desembre de 2026, hora a hora i dia a dia. També analitzarem com influencia la metropologia a la 
-         contaminació amb dades cada mitja hora des de els anys 90. Per últim ho relacionarem amb les infeccios respiratòries registrades cada dia des del 1 de gener de 2012 dels centres d'atenció primària de la meva ciutat que será... </li>
-        
-         <li><u>3r Trimestre</u>: L'objectiu és ser creatiu utilitzant eines molt avancades de aprenentatge automátic com el ml5.js que permetrà que quan jo miro la càmara del meu ordinador detecti els sentiments de la meva cara del 
-         personatge de còmic que he triat.</li>
-      </ul>
-    <p class="lead">Aquesta és una plantilla web amb menú desplegable, icones Font Awesome, mode clar i fosc, i disseny responsiu per mòbil i ordinador utilitzant Bootstrap 5.3.8. Aquest és el punt de partida per editar tot i fer projectes amb el professor Francesc Pérez.</p>
-  </main>
+<header>
+<nav>
+<div class="logo">◈ ORANGELAB</div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-  <script>
-    // Mode clar/fosc amb canvi d'icona
-    const themeToggle = document.getElementById('themeToggle');
-    const themeIcon = themeToggle.querySelector('i');
+<div>
+<a href="#inici">INICI</a>
+<a href="#dades">DADES</a>
+<a href="#grafic">GRÀFICS</a>
+<a href="#estadistica">ESTADÍSTICA</a>
+<a href="#emmagatzematge">CONSERVACIÓ</a>
+<a href="#articles">ARTICLES</a>
+</div>
 
-    themeToggle.addEventListener('click', () => {
-      if (document.body.getAttribute('data-bs-theme') === 'dark') {
-        document.body.setAttribute('data-bs-theme', 'light');
-        themeIcon.classList.remove('fa-sun');
-        themeIcon.classList.add('fa-moon');
-      } else {
-        document.body.setAttribute('data-bs-theme', 'dark');
-        themeIcon.classList.remove('fa-moon');
-        themeIcon.classList.add('fa-sun');
-      }
-    });
-  </script>
+<button onclick="canviarTema()">◐ Tema</button>
+</nav>
+</header>
+
+<main class="container">
+
+<!-- PRESENTACIÓ -->
+
+<section class="hero" id="inici">
+
+<div>
+<div class="eyebrow">PROJECTE DE DIGITALITZACIÓ · CIÈNCIA</div>
+
+<h1>
+<span class="gradient">TARONJA</span><br>
+ECOLÒGICA<br>
+VS<br>
+CONVENCIONAL
+</h1>
+
+<p>
+Estudi comparatiu de la qualitat nutricional i fisicoquímica
+de les taronges ecològiques i convencionals.
+Analitzem vitamina C, carotenoides, polifenols,
+sucres, acidesa i conservació.
+</p>
+
+<a href="#dades">
+<button>COMENÇAR ANÀLISI ↓</button>
+</a>
+</div>
+
+<div class="hero-card">
+<div class="eyebrow">VITAMINA C · DADA PRINCIPAL</div>
+<div class="hero-number">39,13 mg%</div>
+<strong>Taronja ecològica</strong>
+<p>
+En comparació amb els 35,49 mg% de la taronja convencional.
+Diferència descriptiva del 10,3%.
+</p>
+<div class="led"></div>
+<span class="badge">Citrus sinensis</span>
+</div>
+
+</section>
+
+<div class="grid">
+
+<div class="card">
+<div class="label">Vitamina C ecològica</div>
+<div class="metric">39,13</div>
+<p>mg% · 39,13 ± 1,47</p>
+</div>
+
+<div class="card">
+<div class="label">Vitamina C convencional</div>
+<div class="metric">35,49</div>
+<p>mg% · 35,49 ± 1,52</p>
+</div>
+
+<div class="card">
+<div class="label">Diferència percentual</div>
+<div class="metric">+10,3%</div>
+<p>Valor descriptiu a favor de l'ecològica.</p>
+</div>
+
+</div>
+
+<div class="led"></div>
+
+<!-- DADES -->
+
+<section class="section" id="dades">
+
+<div class="section-title">
+<div class="eyebrow">01 · DADES EXPERIMENTALS</div>
+<h2>Comparació de les tres mostres</h2>
+<p>Resultats de la taula de taronja dolça (Citrus sinensis).</p>
+</div>
+
+<div class="card">
+
+<label>Filtrar per grup:</label>
+
+<select id="filtre" onchange="filtrarTaula()">
+<option value="tots">Tots els grups</option>
+<option value="Organic">Ecològica</option>
+<option value="Certified Organic">Ecològica certificada</option>
+<option value="Conventional">Convencional</option>
+</select>
+
+<label>Cercar:</label>
+<input id="cerca" oninput="filtrarTaula()" placeholder="Buscar nutrient...">
+
+<div class="table-container">
+<table id="taula">
+<thead>
+<tr>
+<th>Grup</th>
+<th>Paràmetre</th>
+<th>Mitjana ± SD</th>
+<th>Tukey</th>
+<th>Unitat</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+
+<div class="note">
+Les lletres diferents indiquen diferències estadísticament
+significatives segons la comparació Tukey-Kramer (p ≤ 0,05).
+Les lletres iguals indiquen que no s'hi ha detectat una
+diferència significativa.
+</div>
+
+</div>
+</section>
+
+<!-- GRÀFICS -->
+
+<section class="section" id="grafic">
+
+<div class="section-title">
+<div class="eyebrow">02 · VISUALITZACIÓ</div>
+<h2>Gràfics comparatius</h2>
+<p>Selecciona un paràmetre per comparar les tres mostres.</p>
+</div>
+
+<div class="card">
+
+<select id="nutrient" onchange="actualitzarGrafic()">
+<option value="vitc">Vitamina C</option>
+<option value="acidity">Acidesa</option>
+<option value="sugar">Sucres totals</option>
+<option value="density">Densitat</option>
+<option value="brix">°Brix</option>
+</select>
+
+<div class="chart-container">
+<canvas id="grafNutrients"></canvas>
+</div>
+
+</div>
+
+</section>
+
+<!-- ESTADÍSTICA -->
+
+<section class="section" id="estadistica">
+
+<div class="section-title">
+<div class="eyebrow">03 · ANÀLISI ESTADÍSTICA</div>
+<h2>Prova t de Student</h2>
+<p>
+La prova t permet estudiar si existeixen diferències
+entre dues mitjanes.
+</p>
+</div>
+
+<div class="two">
+
+<div class="card">
+
+<h3>Fórmula de la t de Student</h3>
+
+<div class="formula">
+t = (x̄₁ − x̄₂) / √(SE₁² + SE₂²)
+</div>
+
+<p>
+Aquesta és l'expressió de l'estadístic per comparar
+dues mitjanes independents a partir dels errors estàndard.
+</p>
+
+<img class="formula-img"
+src="https://study.com/cimages/multimages/16/geogebra-export--15-4117563867923402454.png"
+alt="Fórmula de la prova t de Student">
+
+<img class="formula-img"
+src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYOaAaIHx27HwmaUGqxjCGRRl-L9TXR6KB59ONQJFr4A&s=10"
+alt="Imatge explicativa de la prova t de Student">
+
+</div>
+
+<div class="card">
+
+<h3>Interpretació</h3>
+
+<p>
+La hipòtesi nul·la (H₀) estableix que no existeix
+una diferència entre les mitjanes de les dues mostres.
+</p>
+
+<p>
+La hipòtesi alternativa (H₁) estableix que sí que
+existeix una diferència.
+</p>
+
+<p>
+Habitualment es considera un nivell de significació
+de α = 0,05.
+</p>
+
+<div class="note">
+No podem determinar un p-valor fiable sense conèixer
+les dades individuals, la mida de les mostres i el
+disseny experimental.
+</div>
+
+</div>
+</div>
+
+<div class="card" style="margin-top:20px">
+
+<h3>Calculadora interactiva de la t</h3>
+
+<p>
+Introdueix les mitjanes i els errors estàndard.
+</p>
+
+<div class="grid">
+
+<div>
+<label>Mitjana ecològica</label>
+<input type="number" id="m1" value="5" step="0.01">
+</div>
+
+<div>
+<label>Error estàndard ecològic</label>
+<input type="number" id="se1" value="1.25" step="0.01">
+</div>
+
+<div>
+<label>Mitjana convencional</label>
+<input type="number" id="m2" value="3.33" step="0.01">
+</div>
+
+<div>
+<label>Error estàndard convencional</label>
+<input type="number" id="se2" value="0.72" step="0.01">
+</div>
+
+</div>
+
+<button onclick="calcularT()">CALCULAR</button>
+
+<div class="metric" id="resultatT">1,18</div>
+
+<p id="explicacioT">
+Resultat de demostració.
+</p>
+
+</div>
+
+</section>
+
+<!-- EMMAGATZEMATGE -->
+
+<section class="section" id="emmagatzematge">
+
+<div class="section-title">
+<div class="eyebrow">04 · CONSERVACIÓ</div>
+<h2>Evolució durant l'emmagatzematge</h2>
+<p>
+Comparació dels valors mensuals de les mostres
+ecològica i convencional.
+</p>
+</div>
+
+<div class="card">
+
+<label>Tipus de gràfic:</label>
+
+<select id="tipusGraf" onchange="actualitzarEmmagatzematge()">
+<option value="line">Gràfic de línies</option>
+<option value="bar">Gràfic de barres</option>
+</select>
+
+<div class="chart-container">
+<canvas id="grafEmmagatzematge"></canvas>
+</div>
+
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>Mes</th>
+<th>Convencional</th>
+<th>Ecològica</th>
+</tr>
+</thead>
+
+<tbody>
+<tr><td>1</td><td>0,00 ± 0,00</td><td>0,00 ± 0,00</td></tr>
+<tr><td>2</td><td>1,67 ± 0,72</td><td>1,67 ± 0,72</td></tr>
+<tr><td>3</td><td>3,33 ± 0,72</td><td>5,00 ± 1,25</td></tr>
+<tr><td>4</td><td>3,33 ± 0,72</td><td>5,00 ± 1,25</td></tr>
+<tr><td>5</td><td>6,67 ± 1,91</td><td>6,67 ± 1,44</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note">
+Les dades corresponen a mitjanes de dos anys ± error estàndard.
+La unitat i la variable exacta s'han de confirmar a la font original.
+No s'han d'interpretar automàticament com a concentracions de vitamina C.
+</div>
+
+</div>
+
+<div class="grid" style="margin-top:20px">
+
+<div class="card">
+<div class="label">Diferència màxima</div>
+<div class="metric">+1,67</div>
+<p>Mesos 3 i 4.</p>
+</div>
+
+<div class="card">
+<div class="label">Resultat al mes 5</div>
+<div class="metric">6,67</div>
+<p>Les dues mitjanes coincideixen.</p>
+</div>
+
+<div class="card">
+<div class="label">Durada</div>
+<div class="metric">5 mesos</div>
+<p>Període estudiat.</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- COMPOSTOS -->
+
+<section class="section">
+
+<div class="section-title">
+<div class="eyebrow">05 · COMPOSICIÓ NUTRICIONAL</div>
+<h2>Els compostos bioactius</h2>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<h3>Vitamina C</h3>
+<p>
+És un antioxidant que contribueix al funcionament
+normal del sistema immunitari i a la formació de col·lagen.
+</p>
+<span class="badge">Àcid ascòrbic</span>
+</div>
+
+<div class="card">
+<h3>Carotenoides</h3>
+<p>
+Pigments naturals responsables de tonalitats grogues
+i ataronjades. Alguns, com el β-carotè, són precursors
+de la vitamina A.
+</p>
+<span class="badge">β-carotè</span>
+</div>
+
+<div class="card">
+<h3>Polifenols</h3>
+<p>
+Compostos vegetals que inclouen flavonoides.
+A la taronja destaquen substàncies com l'hesperidina.
+</p>
+<span class="badge">Hesperidina</span>
+</div>
+
+</div>
+
+</section>
+
+<!-- ARTICLES -->
+
+<section class="section" id="articles">
+
+<div class="section-title">
+<div class="eyebrow">06 · RECERCA CIENTÍFICA</div>
+<h2>Comparació amb articles científics</h2>
+<p>
+Contrastem els resultats experimentals amb estudis publicats.
+</p>
+</div>
+
+<div class="two">
+
+<div class="card">
+<span class="badge">Taronja · Salustiana</span>
+<h3>Roussos (2011)</h3>
+<p>
+L'estudi va trobar més β-carotè en taronges ecològiques,
+però no va detectar diferències significatives en diversos
+grups de compostos fenòlics.
+</p>
+<a href="https://doi.org/10.1016/j.scienta.2011.03.040"
+target="_blank" rel="noopener">
+Consultar article científic ↗
+</a>
+</div>
+
+<div class="card">
+<span class="badge">Taronja sanguina · Maltaise</span>
+<h3>Letaief et al. (2016)</h3>
+<p>
+Els resultats van variar segons el compost analitzat:
+l'hesperidina va ser superior en ecològic, mentre que
+diversos altres compostos van presentar valors superiors
+en convencional.
+</p>
+<a href="https://doi.org/10.1016/j.foodchem.2015.08.025"
+target="_blank" rel="noopener">
+Consultar article científic ↗
+</a>
+</div>
+
+<div class="card">
+<span class="badge">Mandarina · Orogrande</span>
+<h3>Navarro et al. (2011)</h3>
+<p>
+L'estudi va observar una concentració superior de
+carotenoides totals en suc de mandarina ecològica.
+És una referència sobre cítrics, no una dada directa
+de taronja dolça.
+</p>
+<a href="https://pubmed.ncbi.nlm.nih.gov/21652767/"
+target="_blank" rel="noopener">
+Consultar estudi ↗
+</a>
+</div>
+
+<div class="card">
+<span class="badge">Revisió científica</span>
+<h3>Composició nutricional dels cítrics</h3>
+<p>
+La composició dels cítrics pot variar segons la varietat,
+la maduració, el cultiu i les condicions d'emmagatzematge.
+</p>
+<a href="https://doi.org/10.1111/1750-3841.17576"
+target="_blank" rel="noopener">
+Consultar revisió ↗
+</a>
+</div>
+
+</div>
+
+</section>
+
+<!-- CONCLUSIÓ -->
+
+<section class="section">
+
+<div class="card">
+
+<div class="eyebrow">07 · CONCLUSIONS</div>
+
+<h2>Quina taronja és millor?</h2>
+
+<p>
+Les dades disponibles mostren que la taronja ecològica
+presenta una mitjana de vitamina C superior a la
+convencional en la nostra taula. Tanmateix, aquesta
+diferència no és estadísticament significativa segons
+les lletres Tukey.
+</p>
+
+<p>
+Els estudis científics també mostren resultats diferents
+segons el nutrient analitzat. Alguns compostos poden
+presentar concentracions superiors en ecològic i altres
+en convencional.
+</p>
+
+<p>
+Per tant, no podem afirmar que les taronges ecològiques
+siguin sempre més nutritives. Cal estudiar cada nutrient
+i tenir en compte la varietat, la maduració i la conservació.
+</p>
+
+<span class="badge">Conclusió basada en les dades disponibles</span>
+
+</div>
+
+</section>
+
+<footer>
+ORANGELAB · PROJECTE DE DIGITALITZACIÓ<br>
+Comparació científica entre taronges ecològiques i convencionals.
+</footer>
+
+</main>
+
+<script>
+
+// DADES DE LA TAULA DE TARONJA
+
+const grups = [
+{
+nom:"Ecològica",
+clau:"Organic",
+valors:{
+acidity:[0.66,0.03,"a"],
+sugar:[14.18,0.69,"a"],
+density:[1.03,0.01,"a"],
+brix:[9.97,1.06,"a"],
+vitc:[39.13,1.47,"a"]
+}
+},
+{
+nom:"Ecològica certificada",
+clau:"Certified Organic",
+valors:{
+acidity:[0.69,0.01,"a"],
+sugar:[9.12,0.23,"b"],
+density:[1.04,0.01,"a"],
+brix:[9.45,1.02,"a"],
+vitc:[39.29,1.79,"a"]
+}
+},
+{
+nom:"Convencional",
+clau:"Conventional",
+valors:{
+acidity:[0.65,0.01,"b"],
+sugar:[9.67,0.00,"b"],
+density:[1.03,0.02,"a"],
+brix:[10.23,0.52,"a"],
+vitc:[35.49,1.52,"a"]
+}
+}
+];
+
+const noms = {
+acidity:["Acidesa","g%"],
+sugar:["Sucres totals","g%"],
+density:["Densitat","g/cm³"],
+brix:["°Brix","°"],
+vitc:["Vitamina C","mg%"]
+};
+
+// TAULA INTERACTIVA
+
+function filtrarTaula() {
+
+const filtre=document.getElementById("filtre").value;
+const cerca=document.getElementById("cerca").value.toLowerCase();
+const tbody=document.querySelector("#taula tbody");
+
+tbody.innerHTML="";
+
+grups
+.filter(g=>filtre==="tots" || g.clau===filtre)
+.forEach(g=>{
+
+Object.entries(g.valors)
+.filter(([k])=>noms[k][0].toLowerCase().includes(cerca))
+.forEach(([k,v])=>{
+
+const tr=document.createElement("tr");
+
+[
+g.nom,
+noms[k][0],
+v[0].toFixed(2)+" ± "+v[1].toFixed(2),
+v[2],
+noms[k][1]
+].forEach(valor=>{
+
+const td=document.createElement("td");
+td.textContent=valor;
+tr.appendChild(td);
+
+});
+
+tbody.appendChild(tr);
+
+});
+
+});
+
+}
+
+filtrarTaula();
+
+// GRÀFIC DE NUTRIENTS
+
+let grafNutrients;
+
+function actualitzarGrafic() {
+
+const k=document.getElementById("nutrient").value;
+
+if(grafNutrients) grafNutrients.destroy();
+
+grafNutrients=new Chart(
+document.getElementById("grafNutrients"),
+{
+type:"bar",
+data:{
+labels:grups.map(g=>g.nom),
+datasets:[{
+label:noms[k][0],
+data:grups.map(g=>g.valors[k][0]),
+backgroundColor:[
+"rgba(84,217,255,.8)",
+"rgba(54,139,255,.8)",
+"rgba(255,180,92,.8)"
+],
+borderColor:["#54d9ff","#368bff","#ffb45c"],
+borderWidth:2,
+borderRadius:8
+}]
+},
+options:{
+responsive:true,
+maintainAspectRatio:false,
+plugins:{
+legend:{labels:{color:"#b8cce0"}}
+},
+scales:{
+x:{ticks:{color:"#b8cce0"}},
+y:{
+beginAtZero:true,
+ticks:{color:"#b8cce0"},
+grid:{color:"#1e426855"}
+}
+}
+}
+}
+);
+
+}
+
+actualitzarGrafic();
+
+// CALCULADORA T
+
+function calcularT() {
+
+const m1=Number(document.getElementById("m1").value);
+const m2=Number(document.getElementById("m2").value);
+const se1=Number(document.getElementById("se1").value);
+const se2=Number(document.getElementById("se2").value);
+
+const resultat=document.getElementById("resultatT");
+const explicacio=document.getElementById("explicacioT");
+
+if(![m1,m2,se1,se2].every(Number.isFinite) ||
+se1<0 || se2<0 || se1+se2===0) {
+
+resultat.textContent="—";
+explicacio.textContent="Introdueix valors vàlids.";
+return;
+
+}
+
+const t=(m1-m2)/Math.sqrt(se1**2+se2**2);
+
+resultat.textContent=t.toFixed(3).replace(".",",");
+
+explicacio.textContent=
+"Estadístic t aproximat: "+t.toFixed(3)+
+". No es calcula el p-valor perquè falten els graus de llibertat i la confirmació del disseny experimental.";
+
+}
+
+// GRÀFIC D'EMMAGATZEMATGE
+
+const mesos=["1 mes","2 mesos","3 mesos","4 mesos","5 mesos"];
+
+const convencional=[0,1.67,3.33,3.33,6.67];
+const ecologica=[0,1.67,5,5,6.67];
+
+let grafEmmagatzematge;
+
+function actualitzarEmmagatzematge() {
+
+const tipus=document.getElementById("tipusGraf").value;
+
+if(grafEmmagatzematge) grafEmmagatzematge.destroy();
+
+grafEmmagatzematge=new Chart(
+document.getElementById("grafEmmagatzematge"),
+{
+type:tipus,
+data:{
+labels:mesos,
+datasets:[
+{
+label:"Convencional",
+data:convencional,
+borderColor:"#ffb45c",
+backgroundColor:"rgba(255,180,92,.5)",
+borderWidth:3,
+tension:.3
+},
+{
+label:"Ecològica",
+data:ecologica,
+borderColor:"#54d9ff",
+backgroundColor:"rgba(84,217,255,.5)",
+borderWidth:3,
+tension:.3
+}
+]
+},
+options:{
+responsive:true,
+maintainAspectRatio:false,
+plugins:{
+legend:{labels:{color:"#b8cce0"}}
+},
+scales:{
+x:{ticks:{color:"#b8cce0"}},
+y:{
+beginAtZero:true,
+ticks:{color:"#b8cce0"},
+grid:{color:"#1e426855"}
+}
+}
+}
+}
+);
+
+}
+
+actualitzarEmmagatzematge();
+
+// CANVI DE TEMA
+
+function canviarTema() {
+
+document.body.classList.toggle("light");
+
+}
+
+</script>
+
 </body>
 </html>
